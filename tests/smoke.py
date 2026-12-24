@@ -58,4 +58,7 @@ for token in ['setMovement','performAction','tickRoom','TARGET_KILLS','timeLeft'
     assert token in match, f'reglas autoritativas faltantes: {token}'
 assert "sendArenaMovement(l?x/l:0,l?y/l:0)" in game and "sendArenaAction('attack')" in game and "sendArenaAction('dodge')" in game, 'controles del jugador no conectados al servidor'
 assert 'world.rivals' in world and 'onlineArena' in world, 'representación/aislamiento del PvE en partida online faltante'
+workflow=(ROOT/'.github/workflows/test.yml').read_text()
+for token in ['actions/setup-node@v4','npm test','python3 tests/smoke.py','scripts/build_static.py']:
+    assert token in workflow, f'CI no verifica {token}'
 print('NEON_ASCENDANT smoke OK: integración, backend autoritativo y cliente de Arena Online verificados.')
