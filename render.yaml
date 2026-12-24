@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: neon-ascendant-arena
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install --omit=dev --no-audit --no-fund
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: false
