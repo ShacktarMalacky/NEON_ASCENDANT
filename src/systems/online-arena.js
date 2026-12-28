@@ -1,12 +1,13 @@
 const SAVE_URL_KEY='neon-ascendant-arena-server';
+const DEFAULT_SERVER_URL='https://neon-ascendant-arena.onrender.com';
 const state={status:'idle',message:'Sin conexión a la Arena Online.',socket:null,playerId:null,players:[],timeLeft:0,roomId:null,result:null,lastInputAt:0};
 function emit(){document.dispatchEvent(new CustomEvent('neon-arena-update',{detail:state}))}
 function setStatus(status,message){state.status=status;state.message=message;emit()}
 export function getOnlineArenaState(){return state}
-export function savedArenaUrl(){try{return localStorage.getItem(SAVE_URL_KEY)||''}catch{return''}}
+export function savedArenaUrl(){try{return localStorage.getItem(SAVE_URL_KEY)||DEFAULT_SERVER_URL}catch{return DEFAULT_SERVER_URL}}
 export function connectOnlineArena(serverUrl,nickname='GHOST'){
   if(['connecting','queued','matched'].includes(state.status)){setStatus(state.status,'Ya estás conectándote o dentro de una partida.');return false}
-  const raw=String(serverUrl||'').trim();if(!raw){setStatus('error','Falta la dirección del servidor de Arena Online.');return false}
+  const raw=String(serverUrl||DEFAULT_SERVER_URL).trim();if(!raw){setStatus('error','Falta la dirección del servidor de Arena Online.');return false}
   let url;try{url=new URL(raw)}catch{setStatus('error','La dirección del servidor no es válida.');return false}
   if(!['ws:','wss:','http:','https:'].includes(url.protocol)){setStatus('error','Usa una dirección HTTPS/WSS del servidor de Arena.');return false}
   if(location.protocol==='https:'&&['ws:','http:'].includes(url.protocol)){setStatus('error','La app está en HTTPS: el servidor necesita conexión WSS segura.');return false}
